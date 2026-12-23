@@ -31,3 +31,5 @@
    - 原型：3 阶阵 $A$ 特征值为 $1,2,3$，$B\sim A$，求 $|B^{-1}+B+2E| = \prod (\lambda_i^{-1}+\lambda_i+2)$。
 10. **【二次型正定 / 秩求参数】（22-23 A T10 / 21-22 B T10 / 19-20 B T10）**
     - 原型：$f = t(x_1^2+x_2^2+x_3^2)+2x_1x_2$ 正定求 $t$ 范围（顺序主子式 $>0 \Rightarrow t>1$）；或秩为 2 求参数 $t$（$|A|=0$ 且存在 2 阶子式 $\neq 0$）。
+11. **【向量组秩的区间夹逼】（24-25 B T9 / 23-24 B T10 / 19-20 B T8）**
+    - 原型：$\alpha_1,\alpha_2,\alpha_3$ 线性相关（$\Rightarrow R \le 2$），而 $\alpha_1,\alpha_2,\alpha_4$ 线性无关（$\Rightarrow R(\alpha_1,\alpha_2)=2$），故 $R(\alpha_1,\alpha_2,\alpha_3)=2$；或给 $R(A)=R(B)=4, R(C)=5$ 求替换向量后秩。
