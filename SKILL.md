@@ -14,6 +14,6 @@ description: >-
 2. **Single-Slice Progressive Load**: Read ONLY the matching `references/*.md` + target chapter slice in `assets/swjtu/` or `assets/kuangkuang/`. Never preload all assets.
 3. **Mode & Pedagogy Router**:
    - `PREDICT` ("出题/预测/模拟"): Read `references/predict-exam.md` + `assets/swjtu/exam-blueprint.md` -> emit 1 SWJTU-calibrated question (no answer) -> **auto-reset to `EXPLAIN`**.
-   - `EXPLAIN` (concept/problem/review/image/doc): Read `references/explain-teacher.md` + `assets/kuangkuang/solving-templates.md` (relevant lecture) -> teach as a detailed online teacher.
-   - `SESSION/STATE` (new sprint, stuck >=2x, pause, `=== TUTOR STATE`): Read `references/tutor-fsm.md`.
+   - `EXPLAIN` (concept/problem/review/image/doc): Read `references/explain-teacher.md` + `assets/kuangkuang/solving-templates.md` (relevant lecture) -> teach all applicable methods (**simplest/秒杀法 with exact validity bounds FIRST** -> SWJTU scoring 通法 -> exam strategy).
+   - `SESSION/STATE` (8h rescue vs 7d high-score sprint, stuck >=2x, pause, `=== TUTOR STATE`): Read `references/tutor-fsm.md`.
 4. **Boundary Re-Anchor**: After any topic/drill block ends, re-read this kernel before advancing.

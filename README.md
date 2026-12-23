@@ -38,11 +38,11 @@ flowchart TD
 
     K -->|"讲概念 / 解题 / 批改 / 讲一下"| E["EXPLAIN 模式: 读 explain-teacher.md + 对应讲次模板"]
     E --> E1["Concept: 直观图景 + 公式 + 框框口诀 (零反问直接讲透)"]
-    E --> E2["Problem: 题型锁定 -> 破题Why -> 板书步骤与踩分点How -> 避坑Watch-list"]
+    E --> E2["Problem: 题型锁定 -> 多解法(秒杀法含适用边界 -> 踩分通法 -> 备用法) -> 避坑 -> 考场建议"]
     E --> E3["Review: 定位最早实质错误，区分笔误(Slip) vs 概念错(Misconception)"]
 
-    K -->|"新冲刺 / 连续卡壳>=2次 / 暂停 / TUTOR STATE"| F["SESSION/STATE: 读 tutor-fsm.md"]
-    F --> F1["S0-S6 状态机 + 4级提示阶梯 + 降低自由度(如4阶降2阶)"]
+    K -->|"8h救命或7d冲分 / 卡壳>=2次 / 暂停 / TUTOR STATE"| F["SESSION/STATE: 读 tutor-fsm.md"]
+    F --> F1["双轨分流(8h保60救命 vs 7d冲85+) + S0-S6 状态机 + 4级提示阶梯"]
     F --> F2["Block Boundary 强制重读 SKILL.md 防漂移 / 输出 TUTOR STATE 断点块"]
 ```
 
@@ -61,12 +61,14 @@ flowchart TD
 2. **单切片加载**：仅读取 [explain-teacher.md](./references/explain-teacher.md) + [solving-templates.md](./assets/kuangkuang/solving-templates.md) 中**命中的那一讲**（需要公式核对时再按需读 [formula-sheet.md](./assets/swjtu/formula-sheet.md)）。
 3. **三模式精准分流**：
    - **`Concept mode`（问原理）**：第一轮直接讲透（几何/代数直观 → 核心公式 → 框框老师口诀与极简例题），默认不反问。
-   - **`Problem mode`（不会做题）**：像网课老师板书一样按 **①题型锁定 → ②破题思路(Why) → ③分步板书与 SWJTU 踩分点(How) → ④易错避坑(Watch-list)** 完整讲透；若用户要求“先引导我做”，则切换为 4 级提示阶梯。
+   - **`Problem mode`（不会做题）**：像网课老师板书一样按 **①题型锁定 → ②破题思路(Why) → ③多解法全展示（最简/秒杀法优先，强制写清适用条件与失效边界 → SWJTU 阅卷踩分通法 → 备用/验算法） → ④易错避坑(Watch-list) → ⑤考场实战建议** 完整讲透；若用户要求“先引导我做”，则切换为 4 级提示阶梯。
    - **`Review mode`（批改解法）**：直接指出对错与**最早出现实质性错误的那一步**，严格区分**笔误（Slip）**与**概念性错误（Misconception）**。
    - **`wait-what` 兜底**：用户表示“没听懂”时，禁止重复原话，立刻降维成“大白话 + 2 阶具体数字小例子”重讲。
 
 ### 3. `SESSION/STATE`（自适应状态机与断点续学）
-1. **7 态流转（`S0–S6`）**：`ASSESS(诊断)` → `MODEL(示范)` → `SCAFFOLDED STEP(带脚手架练)` → `COACHED EXECUTION(独立练)` → `ARTICULATION(复述机制)` → `REFLECT(对比踩分点)` → `TRANSFER(换参迁移验证)`。
+1. **双轨冲刺模式 + 7 态流转（`S0–S6`）**：
+   - **🔥 8h 极限救命模式（保 60 分不挂科）**：战略性放弃 T16 抽象证明与低性价比冷门题，锁死 T1–T6 选填秒杀 + T11/T12/T13/T15 固定套路大题（约 72 分核心盘），跳过 `S4` 复述，最短路径拿分。
+   - **🚀 7天冲高分模式（75–85+）**：T1–T16 全覆盖，完整启用 `ASSESS(诊断)` → `MODEL(示范)` → `SCAFFOLDED STEP(带脚手架练)` → `COACHED EXECUTION(独立练)` → `ARTICULATION(复述机制)` → `REFLECT(对比踩分点)` → `TRANSFER(换参迁移验证)`。
 2. **卡壳与情绪处理**：同一节点连续卡壳 $\ge 2$ 次触发**降低自由度**（如 4 阶降 2 阶、填空改二选一）；检测到挫败情绪则先安抚并退回 `S1: MODEL`；区分“不耐烦催答案”（给平行例题示范，保留最后一步）与“真卡壳 / 临考急救”（直接给保姆级完整解答）。
 3. **防漂移与断点续学**：每个专题结束时重读 [SKILL.md](./SKILL.md)（Re-anchoring）；暂停时遵循 `Pause ≠ Finish`，输出紧凑的 `=== TUTOR STATE` 状态块供下次无损恢复。
 
@@ -99,6 +101,8 @@ swjtu-linalg-review/
 │   ├── predict-exam.md                   # SWJTU 真题预测与零泄露自检协议
 │   ├── tutor-fsm.md                      # 7态自适应 FSM + 4级提示阶梯 + 断点状态块
 │   └── github-benchmarks.md              # GitHub 同类 Skill 调研对比记录
+├── docs/
+│   └── product-architecture.md           # 西南交大期末冲刺辅助软件（可复制引擎+课程包）产品与商业化规划
 └── assets/                               # 校本真题 + 名师速成双资产库
     ├── swjtu/                            # 西南交大历年真题蓝图、公式大全、母题与踩分点
     └── kuangkuang/                       # 框框老师 BV1Ey4y147xn 课程大纲、模板与22类分讲习题库
@@ -124,4 +128,3 @@ swjtu-linalg-review/
 - **暴露的题库短板与已执行的扩充**：
   1. 盲测发现 T9（向量组秩的区间夹逼）在原母题库中缺少独立例题，已补充至 [question-bank-choice-fill.md](./assets/swjtu/question-bank-choice-fill.md) 第 11 条；
   2. 原资产库偏重“套路骨架”、具体带完整板书的例题偏少（不利于多轮刷题与平行例题示范），因此已将**框框老师 `BV1Ey4y147xn` 全部 6 讲 22 种核心题型**制作成按讲次切片的 [exercises/](./assets/kuangkuang/exercises/) 标准习题资产库，并经 Python 精确分数验算全部通过。
-
